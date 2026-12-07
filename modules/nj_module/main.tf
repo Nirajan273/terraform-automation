@@ -75,6 +75,8 @@ resource "proxmox_vm_qemu" "ubuntu_server" {
       start_at_node_boot,
       hotplug,
       qemu_os,
+      vga,
+      startup_shutdown,
     ]
   }
 
