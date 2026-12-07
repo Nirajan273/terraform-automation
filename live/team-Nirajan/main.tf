@@ -33,7 +33,7 @@ module "nirajan_infra" {
   vms = {
     "crm-kopu" = {
       vmid  = 801,
-      memory    = 4192,
+      memory    = 8129,
       disk_size = "20G"
     },
 
@@ -45,12 +45,12 @@ module "nirajan_infra" {
 
     "boysunited" = {
       vmid  = 803,
-      memory    = 1024,
+      memory    = 4024,
       disk_size = "30G"
     }
     "nepsight-tech" = {
       vmid  = 904,
-      memory    = 4024,
+      memory    = 8124,
       disk_size = "30G"
     }
 

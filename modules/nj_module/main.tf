@@ -57,6 +57,27 @@ resource "proxmox_vm_qemu" "ubuntu_server" {
     type = "socket" # 'type' is required by the provider
   }
 
+  # Imported VMs don't carry clone/disk/cloud-init info in state, and some
+  # settings are managed in the Proxmox UI. Ignoring these stops Terraform
+  # from destroying/rebuilding or reconfiguring existing VMs.
+  # Only affects updates; new VMs are still created with the values above.
+  lifecycle {
+    ignore_changes = [
+      clone,
+      full_clone,
+      disk,
+      disks,
+      cipassword,
+      ciuser,
+      tags,
+      vm_state,
+      hastate,
+      start_at_node_boot,
+      hotplug,
+      qemu_os,
+    ]
+  }
+
   # --- Provisioning ---
 
   # 1. Wait for SSH to be ready
