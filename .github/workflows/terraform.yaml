@@ -6,6 +6,7 @@ on:
     paths:
       - "live/**"
       - "modules/**"
+      - "ansible/**"
   # Allows manual unlock from GitHub Actions UI
   workflow_dispatch:
     inputs:
@@ -57,7 +58,7 @@ jobs:
       - id: check
         name: Check for changes
         run: |
-          if git diff --quiet ${{ github.event.before }} ${{ github.event.after }} -- "${{ matrix.path }}" modules/; then
+          if git diff --quiet ${{ github.event.before }} ${{ github.event.after }} -- "${{ matrix.path }}" modules/ ansible/; then
             echo "changed=false" >> $GITHUB_OUTPUT
           else
             echo "changed=true" >> $GITHUB_OUTPUT

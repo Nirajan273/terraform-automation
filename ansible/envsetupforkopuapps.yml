@@ -39,6 +39,16 @@
         dest: /etc/apt/keyrings/docker.asc
         mode: '0644'
 
+    # The VM template already ships a Docker source signed with docker.gpg;
+    # apt refuses the same repo with two different keys, so drop old entries.
+    - name: Remove pre-existing Docker APT sources that use a different key
+      shell: |
+        for f in $(grep -l 'download.docker.com' /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources 2>/dev/null); do
+          grep -q 'docker.asc' "$f" || { rm -f "$f"; echo "removed $f"; }
+        done
+      register: old_docker_sources
+      changed_when: "'removed' in old_docker_sources.stdout"
+
     - name: Add official Docker repository to APT sources
       apt_repository:
         repo: "deb [arch={{ 'amd64' if ansible_architecture == 'x86_64' else ansible_architecture }} signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
