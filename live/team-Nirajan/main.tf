@@ -54,6 +54,11 @@ module "nirajan_infra" {
       disk_size = "30G"
     }
 
+"kinmel hub" = {
+      vmid  = 904,
+      memory    = 4024,
+      disk_size = "30G"
+    }
     
   }
   
