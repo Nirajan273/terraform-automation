@@ -68,8 +68,9 @@ jobs:
         run: |
           # Clean local cache to prevent self-hosted runner conflicts
           rm -rf .terraform
+          mkdir -p /home/nirajan/tfstate/team-Nirajan
           terraform init -input=false
-          
+
           # Using -lock=false here to prevent the Snap-based runner from hanging
           # on the final "Releasing state lock" step.
           terraform plan -no-color -out=tfplan -input=false -lock=false

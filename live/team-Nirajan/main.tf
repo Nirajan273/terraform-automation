@@ -48,14 +48,14 @@ module "nirajan_infra" {
       memory    = 1024,
       disk_size = "30G"
     }
-"nepsight-tech" = {
+    "nepsight-tech" = {
       vmid  = 904,
       memory    = 4024,
       disk_size = "30G"
     }
 
-"kinmel hub" = {
-      vmid  = 904,
+    "kinmel-hub" = {
+      vmid  = 905,
       memory    = 4024,
       disk_size = "30G"
     }
