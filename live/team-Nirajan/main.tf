@@ -43,11 +43,11 @@ module "nirajan_infra" {
       disk_size = "30G"
     }
 
-    "boysunited" = {
-      vmid  = 803,
-      memory    = 4024,
-      disk_size = "30G"
-    }
+    #"boysunited" = {
+    #  vmid  = 803,
+    #  memory    = 4024,
+    #  disk_size = "30G"
+    #}
     "nepsight-tech" = {
       vmid  = 904,
       memory    = 8124,
@@ -56,7 +56,7 @@ module "nirajan_infra" {
 
     "kinmel-hub" = {
       vmid  = 905,
-      memory    = 4024,
+      memory    = 6024,
       disk_size = "30G"
     }
     
